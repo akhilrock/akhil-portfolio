@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Takur Akhil Singh — Interactive Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: linear-gradient(135deg,#0f172a 0%, #06202a 50%, #071b2b 100%);
+      --glass: rgba(255,255,255,0.04);
+      --accent: #6ee7b7;
+      --accent-2: #60a5fa;
+      --muted: rgba(255,255,255,0.65);
+      --card-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial}
+    body{background:var(--bg1);color:#e6eef6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+    a{color:var(--accent);text-decoration:none}
+    header{position:fixed;left:0;right:0;top:12px;display:flex;justify-content:center;pointer-events:none;z-index:999}
+    .topbar{width:95%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);border-radius:14px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--card-shadow);pointer-events:auto}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#052127}
+    .nav{display:flex;gap:10px}
+    .nav a{padding:8px 10px;border-radius:8px;font-weight:600;color:var(--muted)}
+    .nav a:hover{background:rgba(255,255,255,0.02);color:#fff}
+
+    main{max-width:1100px;margin:140px auto 80px;padding:24px;width:95%}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));padding:28px;border-radius:16px;box-shadow:var(--card-shadow)}
+    h1{font-family:'Space Grotesk',Inter,system-ui;font-size:2.1rem;margin:.2rem 0}
+    .lead{color:var(--muted);line-height:1.5}
+    .cta-row{margin-top:18px;display:flex;gap:10px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:10px 14px;border-radius:10px;color:#042127;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+    .ghost{border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);background:transparent}
+
+    /* quick-info */
+    .info-list{display:flex;flex-direction:column;gap:12px}
+    .meta{font-weight:600;color:var(--muted);font-size:0.95rem}
+
+    /* sections */
+    section{margin-top:44px}
+    .section-title{display:flex;align-items:center;gap:12px}
+    .section-title h2{margin:0;font-size:1.25rem}
+    .section-sub{color:var(--muted);font-size:0.95rem}
+
+    /* timeline */
+    .timeline{display:flex;flex-direction:column;gap:18px;padding:18px;margin-top:12px}
+    .timeline-item{display:flex;gap:16px;align-items:flex-start;background:var(--glass);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:8px;flex:0 0 12px}
+    .tmeta{font-weight:700;color:#fff}
+    .tdesc{color:var(--muted);margin-top:6px;font-size:0.95rem}
+
+    /* skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .skill{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+    .skill h4{margin:0 0 6px 0;font-size:0.95rem}
+    .bar{height:10px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:100px;width:100%;}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(2,6,23,0.5);transition:transform .35s ease, box-shadow .35s ease}
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .card h3{margin:0;font-size:1rem}
+    .card p{color:var(--muted);margin:8px 0 12px}
+    .card .project-actions{display:flex;gap:10px}
+
+    /* certs */
+    .cert-list{display:flex;flex-direction:column;gap:10px}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .contact-card{padding:18px;border-radius:12px;background:var(--glass)}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:#e6eef6}
+    textarea{min-height:120px}
+
+    footer{text-align:center;color:var(--muted);margin-top:36px;padding-bottom:30px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:620px){
+      .projects{grid-template-columns:1fr}
+      .nav{display:none}
+      .topbar{padding:10px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar" role="banner">
+      <div class="brand">
+        <div class="logo">TA</div>
+        <div style="line-height:1">
+          <div style="font-weight:800">Takur Akhil Singh</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">Data Analyst • Python • SQL • Visualization</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certs">Certs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="hero-card" id="heroText">
+        <img src="https://drive.google.com/thumbnail?id=1dgdcegCmrixE6ri86WSgC53rYVlzp0ac&sz=w400" alt="Profile" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;display:block;"/>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <h1>Hi — I'm <span style="color:var(--accent)">Akhil</span>, a Data Analyst who tells stories with data.</h1>
+            <p class="lead">I transform messy datasets into clear narratives and dashboards that help teams make confident decisions. I specialize in SQL, Python, ETL pipelines, and dashboarding with Power BI & Tableau.</p>
+          </div>
+          <div style="text-align:right;font-size:0.9rem;color:var(--muted)">
+            <div class="meta">Hyderabad, India</div>
+            <div style="margin-top:8px">+91 7013034919</div>
+            <div style="margin-top:6px"><a href="mailto:takurakhil123@gmail.com">takurakhil123@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn" id="downloadBtn" href="https://drive.google.com/file/d/1-8qCD6-vxT10dN00nm4Kqu9zp9my5kic/view?usp=drive_link" target="_blank">Download Resume</a>
+          <a class="ghost" href="#projects">See Projects</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" id="quickInfo">
+        <div class="info-list">
+          <div class="meta">Selected</div>
+          <div><strong>Education</strong><div style="color:var(--muted)">B.Tech, CMR Engineering College (2020 - 2024)</div></div>
+          <div><strong>Virtual Experience</strong><div style="color:var(--muted)">Accenture (Data Science) • Deloitte (GenAI)</div></div>
+          <div><strong>Top Skills</strong><div style="color:var(--muted)">Python • SQL • Tableau • Power BI</div></div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <a class="ghost" href="https://www.linkedin.com/in/takur-akhil-1778b1209/" target="_blank">LinkedIn</a>
+            <a class="ghost" href="https://github.com/akhilrock" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="timeline">
+      <div class="section-title">
+        <h2>Timeline</h2>
+        <div class="section-sub">A short, narrative timeline of my journey so far</div>
+      </div>
+      <div class="timeline" id="timelineList">
+        <div class="timeline-item">
+          <div class="dot" aria-hidden></div>
+          <div>
+            <div class="tmeta">B.Tech — CMR Engineering College <span style="font-weight:600;color:var(--muted);font-size:0.85rem">(2020 - 2024)</span></div>
+            <div class="tdesc">Graduated in Computer Science. Built a foundation in algorithms, data structures and applied data engineering concepts.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <div class="tmeta"><a href="https://drive.google.com/file/d/1LWaCWCcgHZ69jwOyeky8LXA9G-MOnT-2/view?usp=drive_link" target="_blank">Accenture — Data Science Virtual Experience</a> <span style="font-weight:600;color:var(--muted);font-size:0.85rem">(Jan 2025)</span></div>
+            <div class="tdesc">Completed a simulation focused on scraping, sentiment analysis and building predictive models to influence business outcomes.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <div class="tmeta"><a href="https://drive.google.com/file/d/18-OcHTKkLu_glkDym1ufE_n3WUl4-uW1/view?usp=drive_link" target="_blank">Deloitte — Generative AI Virtual Experience</a> <span style="font-weight:600;color:var(--muted);font-size:0.85rem">(Mar 2025)</span></div>
+            <div class="tdesc">Explored AI for forensic analysis, built a prototype chatbot for risk detection and strengthened Python/data tooling skills.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title"><h2>Skills</h2><div class="section-sub">Tools, frameworks and abilities I use to craft data stories</div></div>
+      <div class="skills-grid" style="margin-top:12px">
+        <div class="skill">
+          <h4>Python (Pandas, NumPy) - 90%</h4>
+          <div class="bar"><i data-width="90%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>SQL & Databases (PostgreSQL) - 85%</h4>
+          <div class="bar"><i data-width="92%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>Data Modeling & ETL - 80%</h4>
+          <div class="bar"><i data-width="85%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>Dashboards (Tableau, Power BI) - 90%</h4>
+          <div class="bar"><i data-width="80%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>Big Data / PySpark - 80%</h4>
+          <div class="bar"><i data-width="65%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>Visualization (Matplotlib, Plotly) - 85%</h4>
+          <div class="bar"><i data-width="78%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title"><h2>Selected Projects</h2><div class="section-sub">Click to open the project on GitHub</div></div>
+      <div class="projects" style="margin-top:12px">
+        <div class="card">
+          <h3>Attendance Using Face Recognition</h3>
+          <p>Computer vision-based attendance system implementing face recognition and deep learning for automated check-ins.</p>
+          <div class="project-actions">
+            <a class="ghost" href="https://github.com/akhilrock/Attendance_FaceRecognition" target="_blank">Open on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Exploratory Data Analysis using SQL</h3>
+          <p>Performed data sourcing, cleaning, and wrangling. Built complex SQL queries for validation and EDA workflows.</p>
+          <div class="project-actions">
+            <a class="ghost" href="https://github.com/akhilrock/EDA-using-SQL.git" target="_blank">Open on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>CTC Prediction using ML</h3>
+          <p>Built a regression model (XGBoost) to predict employee compensation with feature engineering and tuning.</p>
+          <div class="project-actions">
+            <a class="ghost" href="https://github.com/akhilrock/CTC-prediction.git" target="_blank">Open on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="section-title"><h2>Certifications & Publications</h2><div class="section-sub">Courses and published work</div></div>
+      <div class="cert-list" style="margin-top:12px">
+        <div class="contact-card">
+          <strong>Data Science Specialization</strong> — <a href="https://drive.google.com/file/d/1zEihdWt4-8wwk8YxnpXq2a3Qk_1ft-Mr/view?usp=drive_link" target="_blank">Cuvette Certificate</a>
+        </div>
+        <div class="contact-card">
+          <strong>Publication:</strong> Urban Canteen Food Ordering System — <a href="https://drive.google.com/file/d/1Wzrel7Cgdl7hLgWgCiVeBACGZzmnfbVw/view?usp=drive_link" target="_blank">IJSREM Publication</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title"><h2>Contact</h2><div class="section-sub">Let's build something — available for internships and junior roles</div></div>
+      <div class="contact-grid" style="margin-top:12px">
+        <div class="contact-card">
+          <form id="contactForm">
+            <input placeholder="Your name" name="name" required>
+            <input type="email" placeholder="Your email" name="email" required>
+            <textarea placeholder="Message" name="message" required></textarea>
+            <div style="display:flex;gap:8px">
+              <button class="btn" type="submit">Send</button>
+              <a class="ghost" href="mailto:takurakhil123@gmail.com">Email me</a>
+            </div>
+          </form>
+        </div>
+        <aside class="contact-card">
+          <div style="font-weight:800">Quick links</div>
+          <div style="margin-top:10px;color:var(--muted)">
+            <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/takur-akhil-1778b1209/" target="_blank">View profile</a></div>
+            <div style="margin-top:6px"><strong>GitHub:</strong> <a href="https://github.com/akhilrock" target="_blank">akhilrock</a></div>
+            <div style="margin-top:6px"><strong>Resume PDF:</strong> <a href="#" id="resumeOpen">Open</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Takur Akhil Singh — Built with curiosity & code
+    </footer>
+  </main>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    // small helpers
+    const select = s => document.querySelector(s);
+    const selectAll = s => document.querySelectorAll(s);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Download current HTML as a file
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const url = 'https://drive.google.com/file/d/1-8qCD6-vxT10dN00nm4Kqu9zp9my5kic/view?usp=drive_link';
+      window.open(url, '_blank');
+    });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'akhil_portfolio.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // simple contact handler (mailto fallback)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const f = e.target;
+      const name = encodeURIComponent(f.name.value);
+      const email = encodeURIComponent(f.email.value);
+      const msg = encodeURIComponent(f.message.value + '\n\n-- ' + f.name.value + ' ('+f.email.value+')');
+      window.location.href = `mailto:takurakhil123@gmail.com?subject=${encodeURIComponent('Portfolio contact from '+f.name.value)}&body=${msg}`;
+    });
+
+    // GSAP animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    // hero intro
+    gsap.from('#heroText h1', {y:30, opacity:0, duration:0.8, ease:'power3.out'});
+    gsap.from('#heroText .lead', {y:20, opacity:0, duration:0.8, delay:0.15});
+    gsap.from('#quickInfo', {x:40, opacity:0, duration:0.8, delay:0.25, ease:'power3.out'});
+
+    // reveal sections
+    gsap.utils.toArray('section').forEach((sec, i)=>{
+      gsap.from(sec, {
+        scrollTrigger: {trigger: sec, start: 'top 80%'},
+        y: 30, opacity:0, duration:0.7, delay: i*0.07, ease:'power3.out'
+      });
+    });
+
+    // timeline stagger
+    gsap.from('#timelineList .timeline-item', {
+      scrollTrigger: {trigger: '#timelineList', start: 'top 85%'},
+      y:20, opacity:0, duration:0.6, stagger:0.12
+    });
+
+    // skill bars animate when visible
+    selectAll('.bar > i').forEach((el)=>{
+      const w = el.getAttribute('data-width') || '70%';
+      gsap.to(el, {
+        width: w,
+        scrollTrigger: {trigger: el.closest('.skill'), start: 'top 85%'},
+        duration: 1.2, ease:'power3.out'
+      });
+    });
+
+    // project cards subtle hover tilt using pointer
+    selectAll('.card').forEach(card=>{
+      card.addEventListener('mousemove', e =>{
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(card, {rotationY: x*6, rotationX: -y*6, transformPerspective:600, transformOrigin:'center', duration:0.4});
+      });
+      card.addEventListener('mouseleave', ()=>gsap.to(card, {rotationY:0, rotationX:0, duration:0.6}));
+    });
+
+    // open resume (links to provided Drive path if available)
+    document.getElementById('resumeOpen').addEventListener('click', (e)=>{
+      e.preventDefault();
+      // user-provided drive link (from resume) — replace if you have a different URL
+      const url = 'https://drive.google.com/file/d/1-8qCD6-vxT10dN00nm4Kqu9zp9my5kic/view?usp=drive_link';
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
